@@ -2,6 +2,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
     margin-bottom: 10px;
 }
 
@@ -43,11 +45,14 @@
 /* Individual Config Item (Mirrors .blog-item) */
 .config-item {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     border: 1px solid var(--background-2);
     border-radius: 8px;
     padding: 12px 20px;
+    gap: var(--spacing-md);
+    min-width: 0;
     background-color: var(--background-1);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -61,7 +66,8 @@
     display: flex;
     align-items: center;
     gap: 15px;
-    flex: 1;
+    flex: 1 1 16rem;
+    min-width: 0;
 }
 
 .item-icon {
@@ -80,6 +86,7 @@
     margin: 0;
     font-size: 1.1rem;
     color: var(--font-color);
+    overflow-wrap: anywhere;
 }
 
 .type-meta {
@@ -90,11 +97,13 @@
     padding: 4px 8px;
     border-radius: 4px;
     margin-left: 10px;
+    overflow-wrap: anywhere;
 }
 
 /* Actions */
 .item-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
@@ -126,6 +135,7 @@
 
 .inline-form {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 15px;
     width: 100%;
@@ -133,7 +143,8 @@
 
 .input-group {
     position: relative;
-    flex: 1;
+    flex: 1 1 14rem;
+    min-width: 0;
 }
 
 .input-icon {
@@ -146,6 +157,7 @@
 
 .inline-form input {
     width: 100%;
+    min-width: 0;
     padding: 10px 10px 10px 35px;
     border: 1px solid var(--background-2);
     border-radius: 6px;
@@ -167,73 +179,4 @@
     color: var(--third-font-color);
 }
 
-/* ===== MOBILE RESPONSIVE ===== */
-@media (max-width: 768px) {
-    .header-actions {
-        flex-direction: column;
-        gap: 10px;
-        align-items: flex-start;
-        width: 100%;
-    }
-
-    .header-actions h2 {
-        width: 100%;
-    }
-
-    .header-actions a,
-    .header-actions button {
-        width: 100%;
-    }
-
-    .config-section {
-        margin-bottom: 20px;
-        padding: 15px;
-    }
-
-    .config-item {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 10px 12px;
-    }
-
-    .item-icon {
-        width: 30px;
-        height: 30px;
-        min-width: 30px;
-        font-size: 1rem;
-    }
-
-    .item-actions {
-        width: 100%;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-
-    .btn {
-        padding: 8px 10px;
-        font-size: 0.8rem;
-        flex: 1 1 auto;
-    }
-
-    .inline-form {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .inline-form input {
-        width: 100%;
-        padding: 8px;
-    }
-
-    .tag-input {
-        padding: 6px;
-        min-height: 35px;
-    }
-
-    .add-new-item {
-        padding: 8px 10px;
-        font-size: 0.9rem;
-        width: 100%;
-    }
-}
 

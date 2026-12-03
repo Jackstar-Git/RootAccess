@@ -81,7 +81,7 @@
 .markdown-editor textarea:focus-within {
     outline: none;
     border-color: var(--main-color-400);
-    box-shadow: 0 0 0 3px rgba(37, 161, 167, 0.1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--main-color-500) 10%, transparent);
 }
 
 .markdown-editor .markdown-preview {
@@ -178,7 +178,7 @@
     top: 50%;
     transform: translateY(-50%);
     background: rgba(0,0,0,0.5);
-    color: var(-secondary-font-color);
+    color: var(--secondary-font-color);
     border: none;
     padding: 10px;
     cursor: pointer;

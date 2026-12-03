@@ -2,26 +2,34 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
     margin-bottom: 30px;
 }
 
 .editor-layout {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
     width: 100%;
+    min-width: 0;
 }
 
 .title-version-group {
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
     align-items: baseline;
     margin-bottom: 10px;
+    min-width: 0;
 }
 
 .title-input {
-    flex: 4;
-    font-size: 2.8rem;
+    flex: 4 1 18rem;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(1.5rem, 5vw, 2.8rem);
     font-weight: 800;
     border: none;
     border-bottom: 2px solid transparent;
@@ -33,7 +41,10 @@
 }
 
 .version-input {
-    flex: 1;
+    flex: 1 1 8rem;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
     font-size: 1.5rem;
     font-weight: 600;
     border: none;
@@ -111,7 +122,7 @@
 
 .settings-sidebar {
     background: var(--background-1);
-    padding: 30px;
+    padding: clamp(16px, 2vw, 30px);
     border-radius: var(--radius-xl);
     border: 1px solid var(--background-2);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
@@ -151,7 +162,7 @@
 .modern-input:focus-within, .dynamic-input input:focus-within {
     outline: none;
     border-color: var(--main-color-400);
-    box-shadow: 0 0 0 3px rgba(37, 161, 167, 0.1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--main-color-500) 10%, transparent);
 }
 
 .modern-select {
@@ -172,13 +183,13 @@
     padding: 30px 20px;
     text-align: center;
     cursor: pointer;
-    background: rgba(37, 161, 167, 0.02);
+    background: color-mix(in srgb, var(--main-color-500) 2%, transparent);
     transition: all var(--transition-medium);
 }
 
 .upload-container:hover, .upload-container:focus-within {
     border-color: var(--main-color-500);
-    background: rgba(37, 161, 167, 0.05);
+    background: color-mix(in srgb, var(--main-color-500) 5%, transparent);
 }
 
 .upload-container i {
@@ -195,12 +206,12 @@
 
 .btn-publish {
     margin-top: 10px;
-    box-shadow: 0 4px 15px rgba(37, 161, 167, 0.2);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--main-color-500) 20%, transparent);
 }
 
 .btn-publish:hover, .btn-publish:focus-within {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(37, 161, 167, 0.3);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--main-color-500) 30%, transparent);
 }
 
 .btn-add {
@@ -255,88 +266,6 @@ textarea#content {
     background: transparent;
     color: var(--font-color);
 }
-
-/* ===== MOBILE RESPONSIVE ===== */
-@media (max-width: 768px) {
-    .editor-header {
-        flex-direction: column;
-        gap: 15px;
-        align-items: flex-start;
-        width: 100%;
-    }
-
-    .editor-header h1 {
-        width: 100%;
-        font-size: var(--font-size-lg);
-    }
-
-    .editor-layout {
-        gap: 20px;
-    }
-
-    .title-version-group {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .title-input {
-        font-size: 2rem;
-        padding-bottom: 8px;
-    }
-
-    .version-input {
-        font-size: 1.2rem;
-        text-align: left;
-        padding-bottom: 8px;
-    }
-
-    .short-desc-input {
-        font-size: 1rem;
-        padding: 12px;
-        margin-bottom: 20px;
-        min-height: 60px;
-    }
-
-    .toolbar-sticky {
-        top: 10px;
-        padding: 10px;
-        margin-bottom: 20px;
-    }
-
-    .toolbar {
-        gap: 6px;
-        flex-wrap: wrap;
-    }
-
-    .toolbar button,
-    .toolbar select {
-        padding: 6px 10px;
-        font-size: 0.8rem;
-    }
-
-    .upload-container {
-        padding: 15px;
-        border-radius: var(--radius-md);
-    }
-
-    .upload-input {
-        font-size: 0.9rem;
-    }
-
-    .preview-box {
-        max-height: 200px;
-        margin: 15px 0;
-    }
-
-    .preview-box img {
-        max-width: 100%;
-        max-height: 200px;
-    }
-
-    .settings-sidebar {
-        gap: 15px;
-        padding: 12px;
-    }
 
     .settings-group {
         padding: 10px;

@@ -3,6 +3,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
     margin-bottom: 30px;
 }
 
@@ -25,15 +27,16 @@
 /* Editor Layout */
 .editor-layout {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: 40px;
     width: 100%;
+    min-width: 0;
 }
 
 /* Settings Sidebar */
 .settings-sidebar {
     background: var(--background-1);
-    padding: 30px;
+    padding: clamp(16px, 2vw, 30px);
     border-radius: var(--radius-xl);
     border: 1px solid var(--background-2);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
@@ -73,7 +76,7 @@
 .modern-input:focus-within {
     outline: none;
     border-color: var(--main-color-400);
-    box-shadow: 0 0 0 3px rgba(37, 161, 167, 0.1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--main-color-500) 10%, transparent);
 }
 
 .modern-select {
@@ -102,7 +105,7 @@
 .modern-textarea:focus-within {
     outline: none;
     border-color: var(--main-color-400);
-    box-shadow: 0 0 0 3px rgba(37, 161, 167, 0.1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--main-color-500) 10%, transparent);
 }
 
 /* Upload Container */
@@ -112,14 +115,14 @@
     padding: 30px 20px;
     text-align: center;
     cursor: pointer;
-    background: rgba(37, 161, 167, 0.02);
+    background: color-mix(in srgb, var(--main-color-500) 2%, transparent);
     transition: all var(--transition-medium);
     margin-bottom: 15px;
 }
 
 .upload-container:hover, .upload-container:focus-within {
     border-color: var(--main-color-500);
-    background: rgba(37, 161, 167, 0.05);
+    background: color-mix(in srgb, var(--main-color-500) 5%, transparent);
 }
 
 .upload-container i {
@@ -154,7 +157,7 @@
 /* Permissions Grid */
 .permissions-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
     gap: 10px;
     max-height: 400px;
     overflow-y: auto;
@@ -221,29 +224,3 @@
     background: color-mix(in srgb, var(--warning-color) 5%, transparent);
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-    .editor-header {
-        flex-direction: column;
-        gap: 15px;
-        align-items: flex-start;
-    }
-
-    .editor-layout {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .settings-sidebar {
-        padding: 20px;
-        gap: 15px;
-    }
-
-    .permissions-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .upload-container {
-        padding: 15px;
-    }
-}

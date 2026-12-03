@@ -1,34 +1,36 @@
 .toolbar-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
     margin-bottom: var(--spacing-md);
-    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--background-2);
     border-radius: var(--radius-md);
     overflow: hidden;
+    background: var(--background-1);
+    box-shadow: var(--shadow-sm);
 }
 
 .toolbar {
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
+    min-width: 0;
     padding: var(--spacing-md);
-    background-color: var(--background-2);
+    background-color: var(--background-1);
     flex-wrap: wrap;
 }
 
 .navigation-toolbar {
     border-bottom: 1px solid var(--background-2);
-    background-color: var(--main-color-50);
-}
-
-.action-toolbar {
-    background-color: var(--main-color-100);
 }
 
 /* Toolbar Buttons - More colorful */
 .toolbar-btn {
-    padding: var(--spacing-xs) var(--spacing-sm);
+    min-height: 38px;
+    padding: var(--spacing-xs) var(--spacing-md);
     border-radius: var(--radius-sm);
-    border: none;
-    background-color: var(--background-2);
+    border: 1px solid var(--background-2);
+    background-color: transparent;
     color: var(--font-color);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
@@ -40,13 +42,14 @@
 }
 
 .toolbar-btn:hover:not(.danger-btn), .toolbar-btn:focus-within:not(.danger-btn) {
-    background-color: var(--main-color-500);
-    color: var(--secondary-font-color);
+    background-color: var(--main-color-50);
+    border-color: var(--main-color-300);
+    color: var(--main-color-800);
 }
 
 .toolbar-btn i {
     font-size: var(--font-size-sm);
-    color: var(--main-color-500);
+    color: currentColor;
 }
 
 .danger-btn {
@@ -60,22 +63,22 @@
 
 .icon-btn {
     padding: var(--spacing-xs);
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     justify-content: center;
-    background-color: var(--main-color-100);
 }
 
 .icon-btn:hover, .icon-btn:focus-within {
-    background-color: var(--main-color-300);
+    background-color: var(--main-color-50);
 }
 
 .toolbar-divider {
     height: 1px;
-    width: 1px;
+    width: 0;
     background-color: var(--background-2);
     margin: 0 var(--spacing-sm);
     align-self: stretch;
+    border-inline-start: 1px solid var(--background-2);
 }
 
 .address-bar-container {
@@ -120,9 +123,6 @@
 
 /* File List Header - More colorful */
 .file-list-header {
-    display: grid;
-    grid-template-columns: 50px 1fr 150px 100px 100px;
-    
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);
     color: var(--font-color);
@@ -132,17 +132,28 @@
 .file-list-header,
 .file-item {
     display: grid;
-    grid-template-columns: 50px 1fr 180px 140px 120px; 
+    grid-template-columns: 50px minmax(14rem, 1fr) minmax(9rem, 11rem) minmax(7rem, 8rem) minmax(6rem, 7rem);
+    min-width: 43rem;
     align-items: center;
     padding: var(--spacing-sm) var(--spacing-md);
     transition: all var(--transition-medium);
     border-bottom: 1px solid var(--background-2);
 }
 
+.file-list-header {
+    background: var(--background-2);
+    color: var(--third-font-color);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+}
+
 .file-list-container {
     background-color: var(--background-1);
     border: 1px solid var(--background-2);
     border-radius: var(--radius-md);
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 .file-list {
@@ -209,11 +220,26 @@
     color: var(--third-font-color);
 }
 
-/* Color Coding for Modernity */
-.file-icon.folder { color: #f59e0b; background: #fffbeb; }
-.file-icon.image { color: #10b981; background: #ecfdf5; }
-.file-icon.video { color: #ef4444; background: #fef2f2; }
-.file-icon.document { color: #3b82f6; background: #eff6ff; }
+/* File type colors follow the active theme palette. */
+.file-icon.folder {
+    color: var(--main-color-600);
+    background: color-mix(in srgb, var(--main-color-600) 12%, var(--background-1));
+}
+
+.file-icon.image {
+    color: var(--main-color-500);
+    background: color-mix(in srgb, var(--main-color-500) 12%, var(--background-1));
+}
+
+.file-icon.video {
+    color: var(--warning-color);
+    background: color-mix(in srgb, var(--warning-color) 12%, var(--background-1));
+}
+
+.file-icon.document {
+    color: var(--main-color-700);
+    background: color-mix(in srgb, var(--main-color-700) 12%, var(--background-1));
+}
 
 .file-type-badge {
     font-size: var(--font-size-xs);
@@ -315,36 +341,12 @@
 }
 
 /* Dark Mode Adjustments */
-[data-theme="dark"] .file-list-header {
-    background: linear-gradient(90deg, var(--main-color-700), var(--main-color-800));
-    color: var(--secondary-font-color);
-}
-
 [data-theme="dark"] .file-item:hover, [data-theme="dark"] .file-item:focus-within {
     background-color: rgba(255, 255, 255, 0.05);
 }
 
 [data-theme="dark"] .file-item.selected {
     background-color: rgba(var(--main-color-rgb), 0.3);
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .file-list-header,
-    .file-item {
-        grid-template-columns: 50px 1fr;
-    }
-
-    .file-date,
-    .file-type,
-    .file-size {
-        display: none;
-    }
-
-    .toolbar {
-        flex-direction: column;
-        align-items: stretch;
-    }
 }
 
 /* Colorful scrollbar */
@@ -389,61 +391,3 @@
     display: inline-block;
 }
 
-/* ===== MOBILE RESPONSIVE ===== */
-@media (max-width: 768px) {
-    .media-filters {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .media-filters input,
-    .media-filters select {
-        width: 100%;
-        padding: 8px;
-    }
-
-    .file-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .file-item {
-        padding: 10px;
-        flex-direction: column;
-    }
-
-    .file-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 1.2rem;
-        margin-right: 0;
-        margin-bottom: 8px;
-    }
-
-    .file-info {
-        flex: 1 1 100%;
-        width: 100%;
-    }
-
-    .file-name {
-        font-size: 0.85rem;
-        word-break: break-word;
-    }
-
-    .file-meta {
-        font-size: 0.75rem;
-        margin-top: 4px;
-    }
-
-    .file-actions {
-        width: 100%;
-        gap: 4px;
-        margin-top: 8px;
-    }
-
-    .file-actions button {
-        padding: 6px 8px;
-        font-size: 0.75rem;
-        flex: 1;
-    }
-}

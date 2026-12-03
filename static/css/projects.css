@@ -43,38 +43,6 @@
     color: var(--third-font-color);
 }
 
-/* Filter action buttons */
-.clear-filters-btn,
-.apply-filters-btn {
-    margin: var(--spacing-md);
-    padding: var(--spacing-md) var(--spacing-lg);
-    border: none;
-    border-radius: var(--radius-lg);
-    cursor: pointer;
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-semibold);
-    transition: all var(--transition-medium);
-}
-
-.clear-filters-btn {
-    background: transparent;
-    color: var(--main-color-600);
-    border: 1px solid var(--main-color-600);
-}
-
-.clear-filters-btn:hover, .clear-filters-btn:focus-within {
-    background: var(--main-color-50);
-}
-
-.apply-filters-btn {
-    background: var(--main-color-600);
-    color: var(-secondary-font-color);
-}
-
-.apply-filters-btn:hover, .apply-filters-btn:focus-within {
-    background: var(--main-color-700);
-}
-
 /* Project Grid */
 .project-main-grid {
     display: grid;
@@ -83,6 +51,9 @@
 }
 /* Responsive */
 @media (max-width: 768px) {
+    .project-header { text-align: center; }
+    .project-header h1 { font-size: var(--font-size-xl); }
+
     .drawer-inner { 
         grid-template-columns: 1fr; 
         gap: var(--spacing-2xl); 

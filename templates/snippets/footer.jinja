@@ -49,9 +49,37 @@
         </div>
     </div>
 
+    <details class="styling-center" id="styling-center">
+        <summary><i class="fa-solid fa-sliders" aria-hidden="true"></i> Styling center</summary>
+        <div class="styling-controls">
+            <label class="styling-control" for="style-theme">
+                <span>Theme</span>
+                <select id="style-theme" name="theme">
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+            </label>
+            <div class="styling-control font-scale-control">
+                <label for="style-font-scale">Font size <output id="style-font-value" for="style-font-scale">100%</output></label>
+                <input id="style-font-scale" type="range" min="50" max="200" step="5" value="100">
+            </div>
+            <label class="styling-control motion-control" for="style-motion">
+                <span>Transitions and animations</span>
+                <input id="style-motion" type="checkbox" checked>
+            </label>
+            <fieldset class="styling-control mode-control">
+                <legend>Color mode</legend>
+                <div class="mode-options" role="group" aria-label="Color mode">
+                    <button type="button" data-color-mode="light" aria-pressed="true"><i class="fa-solid fa-sun" aria-hidden="true"></i> Light</button>
+                    <button type="button" data-color-mode="dark" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i> Dark</button>
+                </div>
+            </fieldset>
+        </div>
+    </details>
+
     <div class="footer-bottom">
         <div class="bottom-container">
-            <p>&copy; March 2026 – <span id="displayYear">August 2026</span> — Crafted with ♥️ and ☕ by Jackstar</p>
+            <p>&copy; March 2026 – <span id="displayYear">October 2026</span> — Crafted with ♥️ and ☕ by Jackstar</p>
             <div class="location-tag">
                 <i class="fa-solid fa-location-dot"></i> Austria
             </div>
@@ -70,3 +98,4 @@
 </div>
 
 <script src="{{ url_for('static', filename='js/footer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/styling_center.js') }}"></script>

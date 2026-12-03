@@ -3,6 +3,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
     margin-bottom: 20px;
 }
 
@@ -13,13 +15,15 @@
 /* Filters */
 .user-filters {
     display: flex;
+    flex-wrap: wrap;
     gap: 15px;
     width: 100%;
     margin-bottom: 25px;
 }
 
 .user-filters > div, form.search-bar {
-    flex: 1;
+    flex: 1 1 14rem;
+    min-width: 0;
 }
 
 /* Style for all filter inputs and selects (search, sort, hierarchy) */
@@ -63,6 +67,7 @@
 /* Individual Item */
 .user-item {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     border: 1px solid var(--background-2);
     border-radius: 8px;
@@ -71,6 +76,7 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     width: 100%;
     gap: 15px;
+    min-width: 0;
 }
 
 .user-item:hover, .user-item:focus-within {
@@ -106,18 +112,16 @@
 
 /* Info Section */
 .user-info {
-    flex: 2;
+    flex: 2 1 14rem;
     min-width: 0;
-    margin-right: 15px;
+    margin-right: 0;
 }
 
 .user-info h3 {
     color: var(--main-color-600);
     font-size: 1.15rem;
     margin: 0 0 8px 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
 }
 
 .user-info a {
@@ -137,6 +141,8 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
 }
 
 /* Prevents the massive permissions integer from breaking the flex container */
@@ -154,7 +160,8 @@
 
 /* Meta Section (Hierarchy + Timestamps) */
 .user-meta {
-    flex: 1;
+    flex: 1 1 10rem;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -180,6 +187,7 @@
 /* Actions Section */
 .user-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin-left: auto;
 }
@@ -212,82 +220,3 @@
     border: 1px dashed var(--background-2);
 }
 
-/* ===== MOBILE RESPONSIVE ===== */
-@media (max-width: 768px) {
-    .user-filters {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .user-filters > div,
-    form.search-bar {
-        flex: 1 1 100%;
-    }
-
-    .user-item {
-        flex-wrap: wrap;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 12px;
-    }
-
-    .user-id-avatar {
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        width: 100%;
-        order: -1;
-    }
-
-    .user-id {
-        width: 100%;
-        text-align: center;
-    }
-
-    .user-avatar {
-        width: 60px;
-        height: 60px;
-        margin: 0 auto;
-    }
-
-    .user-info {
-        flex: 1 1 100%;
-        width: 100%;
-        margin-right: 0;
-        order: 1;
-    }
-
-    .user-info h3 {
-        font-size: 1rem;
-        margin: 0 0 4px 0;
-    }
-
-    .user-meta {
-        flex: 1 1 100%;
-        width: 100%;
-        margin-inline: 0;
-        order: 2;
-        align-items: flex-start;
-    }
-
-    .user-timestamps {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    .user-actions {
-        width: 100%;
-        justify-content: flex-start;
-        gap: 6px;
-        flex-wrap: wrap;
-        order: 3;
-    }
-
-    .btn {
-        padding: 8px 12px;
-        font-size: 0.85rem;
-        flex: 1 1 auto;
-        min-width: 0;
-    }
-}

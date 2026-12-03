@@ -5,8 +5,9 @@ function initFilterToggle() {
     const drawer = document.getElementById("filter-drawer");
     if (filterBtn && drawer) {
         filterBtn.addEventListener("click", () => {
-            drawer.classList.toggle("active");
-            filterBtn.classList.toggle("active");
+            const isExpanded = drawer.classList.toggle("active");
+            filterBtn.classList.toggle("active", isExpanded);
+            filterBtn.setAttribute("aria-expanded", String(isExpanded));
         });
     }
 }

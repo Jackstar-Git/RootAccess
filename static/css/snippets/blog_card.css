@@ -26,7 +26,7 @@
 }
 
 .blog-card-v2:hover, .blog-card-v2:focus-within-within {
-    background: rgba(37, 161, 167, 0.02);
+    background: color-mix(in srgb, var(--main-color-500) 2%, transparent);
     transform: translateX(var(--spacing-md));
 }
 
@@ -38,7 +38,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(37, 161, 167, 0) 0%, rgba(37, 161, 167, 0.08) 100%);
+    background: linear-gradient(135deg, transparent 0%, color-mix(in srgb, var(--main-color-500) 8%, transparent) 100%);
     opacity: 0;
     transition: opacity var(--transition-medium);
 }
@@ -75,7 +75,7 @@
     background: rgba(255, 255, 255, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: var(--radius-xl, 20px);
-    color: var(-secondary-font-color);
+    color: var(--secondary-font-color);
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-medium);
     text-transform: uppercase;
@@ -97,8 +97,15 @@
     margin-bottom: var(--spacing-md);
     font-weight: var(--font-weight-medium);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--spacing-xs);
+    gap: var(--spacing-xs) var(--spacing-sm);
+    min-width: 0;
+    line-height: 1.35;
+}
+
+.card-meta > .dot {
+    display: none;
 }
 
 .reading-time {
@@ -106,10 +113,11 @@
     display: flex;
     align-items: center;
     gap: 4px;
+    white-space: nowrap;
 }
 
 .blog-type {
-    background: rgba(37, 161, 167, 0.12);
+    background: color-mix(in srgb, var(--main-color-500) 12%, transparent);
     color: var(--main-color-700);
     padding: 4px 12px;
     border-radius: 20px;
@@ -118,8 +126,11 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    max-width: 100%;
     text-transform: uppercase;
     letter-spacing: 0.03em;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .card-title {
@@ -180,7 +191,12 @@
 }
 
 .author-avatar img {
+    display: block;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
+    object-fit: cover;
 }
 
 

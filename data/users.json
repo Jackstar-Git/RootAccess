@@ -69,10 +69,10 @@
         "username": "Test-#4",
         "password_hash": "scrypt:32768:8:1$a2uFwwpAaPwGWFb7$60c8049946c47115630d231ed1205353a98c921febd8e01438b9cd8f167aa4be8b7ad0ce1f72fc5a0e16dd45def6b891ba4b6e1516133300f4f3fa0480bea63f",
         "profile_picture_url": null,
-        "hierarchy_level": 4,
+        "hierarchy_level": 3,
         "permissions": 0,
         "time_created": 0,
-        "last_modified": 1780324235,
+        "last_modified": 1792943481,
         "last_login": 0,
         "status": "test",
         "notes": ""
@@ -88,6 +88,19 @@
         "last_modified": 1792338390,
         "last_login": 0,
         "status": "active",
+        "notes": ""
+    },
+    {
+        "id": "e3dcd9eae62a",
+        "username": "Agent-1",
+        "password_hash": "scrypt:32768:8:1$7euWBzaflnQEgEjm$b89bdabbc0efd6bdd3bf25fcdd726462bc6f9b53e452319d2dca4441753e04dec18adee031d19b0805f39673a12e37d67840e74e15a015a510ae370f0bf01f09",
+        "profile_picture_url": null,
+        "hierarchy_level": 5,
+        "permissions": 4611686052787126271,
+        "time_created": 1792943592,
+        "last_modified": 1792943658,
+        "last_login": 1792943658,
+        "status": "test",
         "notes": ""
     }
 ]

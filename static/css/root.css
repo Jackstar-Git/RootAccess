@@ -51,6 +51,7 @@
     --font-size-xl: calc(var(--font-size-base) * 1.5);
     --font-size-xxl: calc(var(--font-size-base) * 2.3);
     --font-size-3xl: calc(var(--font-size-base) * 7.3);
+    --font-scale: 1;
     --font-weight-normal: 400;
     --font-weight-medium: 600;
     --font-weight-semibold: 700;
@@ -142,11 +143,28 @@ html {
 body {
     -webkit-font-smoothing: antialiased;
     line-height: 1.3;
-    font-size: var(--font-size-base);
+    font-size: calc(var(--font-size-base) * var(--font-scale));
     background-color: var(--main-bg);
     color: var(--font-color);
     overflow-x: hidden;
     font-family: var(--font-family);
+}
+
+:root[data-font-scale] {
+    --font-size-sm: calc(var(--font-size-base) * 0.8 * var(--font-scale));
+    --font-size-md: calc(var(--font-size-base) * 0.9 * var(--font-scale));
+    --font-size-lg: calc(var(--font-size-base) * 1.1 * var(--font-scale));
+    --font-size-xl: calc(var(--font-size-base) * 1.5 * var(--font-scale));
+    --font-size-xxl: calc(var(--font-size-base) * 2.3 * var(--font-scale));
+    --font-size-3xl: calc(var(--font-size-base) * 7.3 * var(--font-scale));
+}
+
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -314,8 +332,10 @@ h3 {
 .filter-toggle-btn {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--spacing-xs);
-    padding: 0 var(--spacing-2xl);
+    min-height: 48px;
+    padding: var(--spacing-sm) var(--spacing-xl);
     border-radius: var(--radius-lg);
     border: 1px solid var(--main-color-100);
     background: var(--background-1);
@@ -332,8 +352,53 @@ h3 {
 
 .filter-toggle-btn.active {
     background: var(--main-color-600);
-    color: var(-secondary-font-color);
+    color: var(--secondary-font-color);
     border-color: var(--main-color-600);
+}
+
+.filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+.clear-filters-btn,
+.apply-filters-btn {
+    display: inline-flex;
+    flex: 1 1 9rem;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    min-height: 48px;
+    margin: 0;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    transition: all var(--transition-medium);
+}
+
+.clear-filters-btn {
+    background: transparent;
+    color: var(--main-color-600);
+    border-color: var(--main-color-600);
+}
+
+.clear-filters-btn:hover, .clear-filters-btn:focus-visible {
+    background: var(--main-color-50);
+}
+
+.apply-filters-btn {
+    background: var(--main-color-600);
+    color: var(--secondary-font-color);
+}
+
+.apply-filters-btn:hover, .apply-filters-btn:focus-visible {
+    background: var(--main-color-700);
 }
 
 .filter-drawer {
@@ -414,7 +479,7 @@ h3 {
 .filter-select-wrapper select:focus-within {
     outline: none;
     border-color: var(--main-color-600);
-    box-shadow: 0 0 0 2px rgba(37, 161, 167, 0.1);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--main-color-500) 10%, transparent);
 }
 
 .filter-select-wrapper .dropdown-icon {
@@ -471,7 +536,7 @@ h3 {
 
 .opt-btn.active {
     background: var(--main-color-600);
-    color: var(-secondary-font-color);
+    color: var(--secondary-font-color);
     border-color: var(--main-color-600);
 }
 
@@ -496,17 +561,20 @@ h3 {
 .filter-select:focus-within, .filter-input:focus-within {
     outline: none;
     border-color: var(--main-color-600);
-    box-shadow: 0 0 0 2px rgba(37, 161, 167, 0.1);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--main-color-500) 10%, transparent);
 }
 
 .filter-date-range {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    gap: var(--spacing-md);
+    gap: var(--spacing-sm);
+    min-width: 0;
 }
 
 .filter-date-range input[type="date"] {
-    flex: 1;
+    width: 100%;
+    min-width: 0;
     padding: var(--spacing-xs) var(--spacing-md);
     border: 1px solid var(--background-2);
     border-radius: var(--radius-md);
@@ -523,7 +591,7 @@ h3 {
 .filter-date-range input[type="date"]:focus-within {
     outline: none;
     border-color: var(--main-color-600);
-    box-shadow: 0 0 0 2px rgba(37, 161, 167, 0.1);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--main-color-500) 10%, transparent);
 }
 
 .tag-input {
@@ -586,7 +654,7 @@ h3 {
 }
 
 .filter-list-item:hover, .filter-list-item:focus-within {
-    background: rgba(37, 161, 167, 0.08);
+    background: color-mix(in srgb, var(--main-color-500) 8%, transparent);
 }
 
 .filter-list-item input[type="checkbox"] {
@@ -625,7 +693,7 @@ h3 {
 }
 
 .filter-label-collapsible:hover, .filter-label-collapsible:focus-within {
-    background: rgba(37, 161, 167, 0.05);
+    background: color-mix(in srgb, var(--main-color-500) 5%, transparent);
 }
 
 .filter-label-collapsible i:last-child {
@@ -652,26 +720,6 @@ h3 {
 
 .filter-toggle-checkbox:checked ~ .filter-label-collapsible i:last-child {
     transform: rotate(180deg);
-}
-
-/* Clear filters button */
-.clear-filters-btn {
-    padding: var(--spacing-xs) var(--spacing-lg);
-    border: 1px solid var(--background-2);
-    background: var(--background-1);
-    border-radius: var(--radius-md);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    cursor: pointer;
-    transition: var(--transition-medium);
-    color: var(--main-color-950);
-    margin-top: var(--spacing-md);
-}
-
-.clear-filters-btn:hover, .clear-filters-btn:focus-within {
-    background: var(--background-1);
-    border-color: var(--main-color-600);
-    color: var(--main-color-600);
 }
 
 /* ===== SEARCH ===== */

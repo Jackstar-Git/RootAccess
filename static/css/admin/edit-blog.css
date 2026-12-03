@@ -2,21 +2,41 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
     margin-bottom: 30px;
 }
 
 .editor-layout {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
     width: 100%;
+    min-width: 0;
+}
+
+.short-desc-input {
+    display: block;
+    width: 100%;
+    min-height: 5rem;
+    margin-bottom: 30px;
+    padding: 15px;
+    border: 1px solid var(--background-2);
+    border-radius: var(--radius-md);
+    background: var(--background-1);
+    color: var(--font-color);
+    font: inherit;
+    line-height: 1.5;
+    resize: vertical;
 }
 
 .title-version-group {
     display: flex;
+    flex-wrap: wrap;
     gap: 20px;
     align-items: baseline;
     margin-bottom: 10px;
+    min-width: 0;
 }
 
 .toolbar-sticky {
@@ -78,7 +98,7 @@
 
 .settings-sidebar {
     background: var(--background-1);
-    padding: 30px;
+    padding: clamp(16px, 2vw, 30px);
     border-radius: var(--radius-xl);
     border: 1px solid var(--background-2);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
@@ -122,7 +142,7 @@
 .modern-input:focus-within, .dynamic-input input:focus-within {
     outline: none;
     border-color: var(--main-color-400);
-    box-shadow: 0 0 0 3px rgba(37, 161, 167, 0.1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--main-color-500) 10%, transparent);
 }
 
 .modern-select {
@@ -140,13 +160,13 @@
     padding: 30px 20px;
     text-align: center;
     cursor: pointer;
-    background: rgba(37, 161, 167, 0.02);
+    background: color-mix(in srgb, var(--main-color-500) 2%, transparent);
     transition: all var(--transition-medium);
 }
 
 .upload-container:hover, .upload-container:focus-within {
     border-color: var(--main-color-500);
-    background: rgba(37, 161, 167, 0.05);
+    background: color-mix(in srgb, var(--main-color-500) 5%, transparent);
 }
 
 .upload-container i {
@@ -170,12 +190,12 @@
 
 .btn-publish {
     margin-top: 10px;
-    box-shadow: 0 4px 15px rgba(37, 161, 167, 0.2);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--main-color-500) 20%, transparent);
 }
 
 .btn-publish:hover, .btn-publish:focus-within {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(37, 161, 167, 0.3);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--main-color-500) 30%, transparent);
 }
 
 .btn-add {
@@ -234,7 +254,7 @@
 
 .scheduling-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
     gap: 10px;
 }
 
@@ -286,8 +306,11 @@
 }
 
 .title-input {
-    flex: 4;
-    font-size: 2.8rem;
+    flex: 4 1 18rem;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(1.5rem, 5vw, 2.8rem);
     font-weight: 800;
     border: none;
     border-bottom: 2px solid transparent;
@@ -303,7 +326,10 @@
 }
 
 .version-input {
-    flex: 1;
+    flex: 1 1 8rem;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
     font-size: 1.5rem;
     font-weight: 600;
     border: none;
@@ -314,169 +340,4 @@
     color: var(--main-color-400);
     text-align: right;
     transition: var(--transition-medium);
-}
-
-.version-input:focus-within {
-    border-bottom: 2px solid var(--main-color-400);
-}
-
-.short-desc-input {
-    width: 100%;
-    font-size: 1.1rem;
-    padding: 15px;
-    border: 1px solid var(--background-2);
-    border-radius: var(--radius-md);
-    background: var(--background-1);
-    color: var(--font-color);
-    margin-bottom: 30px;
-    resize: vertical;
-    min-height: 80px;
-}
-
-.title-input::placeholder {
-    color: var(--third-font-color);
-    opacity: 0.6;
-}
-
-textarea#content {
-    width: 100%;
-    min-height: 600px;
-    border: none;
-    outline: none;
-    font-size: 1.15rem;
-    line-height: 1.8;
-    resize: vertical;
-    background: transparent;
-    color: var(--font-color);
-}
-
-textarea[name="description"] {
-    resize: vertical;
-}
-
-.status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-}
-
-.status-visible { background: rgba(46, 204, 113, 0.1); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.2); }
-.status-draft   { background: rgba(241, 196, 15, 0.1); color: #f1c40f; border: 1px solid rgba(241, 196, 15, 0.2); }
-.status-hidden  { background: rgba(231, 76, 60, 0.1); color: #e74c3c; border: 1px solid rgba(231, 76, 60, 0.2); }
-
-/* ===== MOBILE RESPONSIVE ===== */
-@media (max-width: 768px) {
-    .editor-header {
-        flex-direction: column;
-        gap: 15px;
-        align-items: flex-start;
-        width: 100%;
-    }
-
-    .editor-header h1 {
-        width: 100%;
-        font-size: var(--font-size-lg);
-    }
-
-    .editor-layout {
-        gap: 20px;
-    }
-
-    .toolbar-sticky {
-        top: 10px;
-        padding: 10px;
-        margin-bottom: 20px;
-    }
-
-    .toolbar {
-        gap: 6px;
-        flex-wrap: wrap;
-    }
-
-    .toolbar button,
-    .toolbar select {
-        padding: 6px 10px;
-        font-size: 0.8rem;
-    }
-
-    .title-input {
-        font-size: 1.8rem;
-        margin-bottom: 15px;
-    }
-
-    .short-desc-input {
-        font-size: 1rem;
-        padding: 12px;
-        margin-bottom: 20px;
-        min-height: 60px;
-    }
-
-    .upload-container {
-        padding: 15px;
-        border-radius: var(--radius-md);
-    }
-
-    .upload-input {
-        font-size: 0.9rem;
-    }
-
-    .preview-box {
-        max-height: 200px;
-        margin: 15px 0;
-    }
-
-    .preview-box img {
-        max-width: 100%;
-        max-height: 200px;
-    }
-
-    .settings-sidebar {
-        gap: 15px;
-    }
-
-    .settings-group {
-        padding: 12px;
-    }
-
-    .settings-group label {
-        font-size: 0.85rem;
-        width: 100%;
-        line-height: auto;
-        margin-bottom: 6px;
-    }
-
-    .settings-group input,
-    .settings-group select,
-    .settings-group textarea {
-        font-size: 16px;
-        width: 100%;
-        padding: 8px;
-        margin: 0;
-    }
-
-    .modern-input {
-        font-size: 16px;
-        padding: 10px;
-    }
-
-    .tag-input {
-        padding: 6px;
-        min-height: 35px;
-    }
-
-    .publish-btn {
-        width: 100%;
-        padding: 10px;
-    }
-
-    .status-label {
-        font-size: 0.65rem;
-        margin-bottom: 6px;
-    }
 }

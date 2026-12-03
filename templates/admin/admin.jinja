@@ -98,64 +98,66 @@
 
             <div class="calendar-container">
                 <h2>Calendar</h2>
-                <table class="calendar" role="grid" aria-label="Calendar">
-                    <thead>
-                        <tr>
-                            <th colspan="1" class="nav-cell">
-                                <button type="button" onclick="changeMonth(-1)" aria-label="Previous month" class="btn-outline">
-                                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-                                </button>
-                            </th>
-                            <th colspan="5" id="calendarMonthYear" class="month-year text-primary">
-                                {{year}} - {{month}}
-                            </th>
-                            <th colspan="1" class="nav-cell">
-                                <button type="button" onclick="changeMonth(1)" aria-label="Next month" class="btn-outline">
-                                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                                </button>
-                            </th>
-                        </tr>
-                        <tr>
-                            <th>Mon</th>
-                            <th>Tue</th>
-                            <th>Wed</th>
-                            <th>Thu</th>
-                            <th>Fri</th>
-                            <th>Sat</th>
-                            <th>Sun</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% set day_date = today.replace(month=month, year=year) %}
-                        {% for week in calendar %}
+                <div class="calendar-scroll" role="region" aria-label="Calendar" tabindex="0">
+                    <table class="calendar" role="grid" aria-label="Calendar">
+                        <thead>
                             <tr>
-                                {% for day in week %}
-                                    {% if day %}
-                                        {% set day_date = day_date.replace(day=day) %}
-                                        <td
-                                            {% if day_date < today %}class="past-day"{% endif %}
-                                            {% if day_date == today %}id="today"{% endif %}
-                                            role="button"
-                                            tabindex="0"
-                                            onclick="openModal({{ day }}, {{ month }}, {{ year }})">
-                                            <div class="day-number">{{ day }}</div>
-                                            <div class="event-count">
-                                                {% set event_count = events | selectattr('year', 'equalto', year) | selectattr('month', 'equalto', month) | selectattr('day', 'equalto', day) | list | length %}
-                                                {% if event_count > 0 %}
-                                                    <span class="event-count-badge">{{ event_count }} Event{% if event_count > 1 %}s{% endif %}</span>
-                                                {% else %}
-                                                    <span class="event-count-badge empty" aria-hidden="true"></span>
-                                                {% endif %}
-                                            </div>
-                                        </td>
-                                    {% else %}
-                                        <td class="empty-day past-day"></td>
-                                    {% endif %}
-                                {% endfor %}
+                                <th colspan="1" class="nav-cell">
+                                    <button type="button" onclick="changeMonth(-1)" aria-label="Previous month" class="btn-outline">
+                                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                                    </button>
+                                </th>
+                                <th colspan="5" id="calendarMonthYear" class="month-year text-primary">
+                                    {{year}} - {{month}}
+                                </th>
+                                <th colspan="1" class="nav-cell">
+                                    <button type="button" onclick="changeMonth(1)" aria-label="Next month" class="btn-outline">
+                                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </th>
                             </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+                            <tr>
+                                <th>Mon</th>
+                                <th>Tue</th>
+                                <th>Wed</th>
+                                <th>Thu</th>
+                                <th>Fri</th>
+                                <th>Sat</th>
+                                <th>Sun</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% set day_date = today.replace(month=month, year=year) %}
+                            {% for week in calendar %}
+                                <tr>
+                                    {% for day in week %}
+                                        {% if day %}
+                                            {% set day_date = day_date.replace(day=day) %}
+                                            <td
+                                                {% if day_date < today %}class="past-day"{% endif %}
+                                                {% if day_date == today %}id="today"{% endif %}
+                                                role="button"
+                                                tabindex="0"
+                                                onclick="openModal({{ day }}, {{ month }}, {{ year }})">
+                                                <div class="day-number">{{ day }}</div>
+                                                <div class="event-count">
+                                                    {% set event_count = events | selectattr('year', 'equalto', year) | selectattr('month', 'equalto', month) | selectattr('day', 'equalto', day) | list | length %}
+                                                    {% if event_count > 0 %}
+                                                        <span class="event-count-badge">{{ event_count }} Event{% if event_count > 1 %}s{% endif %}</span>
+                                                    {% else %}
+                                                        <span class="event-count-badge empty" aria-hidden="true"></span>
+                                                    {% endif %}
+                                                </div>
+                                            </td>
+                                        {% else %}
+                                            <td class="empty-day past-day"></td>
+                                        {% endif %}
+                                    {% endfor %}
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <div class="modal-overlay" id="modalOverlay" onclick="closeModal()" role="presentation"></div>

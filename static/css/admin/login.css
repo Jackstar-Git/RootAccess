@@ -2,17 +2,17 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding-top: 120px; /* Space for fixed navbar */
-    padding-bottom: 60px;
+    padding: clamp(6rem, 15vh, 7.5rem) var(--spacing-md) clamp(2rem, 8vh, 3.75rem);
 }
 
 .login-card {
     background: var(--background-1);
     border: 1px solid var(--main-color-100);
-    padding: 2.5rem;
+    padding: clamp(1.25rem, 5vw, 2.5rem);
     border-radius: var(--radius-lg);
     width: 100%;
     max-width: 400px;
+    min-width: 0;
     box-shadow: 0 20px 40px rgba(0,0,0,0.05);
 }
 
@@ -25,6 +25,7 @@
     font-size: 2rem;
     font-weight: 800;
     color: var(--main-color-950);
+    overflow-wrap: anywhere;
 }
 
 .login-header p {
@@ -131,77 +132,3 @@
     color: var(--main-color-600);
 }
 
-/* ===== MOBILE RESPONSIVE ===== */
-@media (max-width: 768px) {
-    .login-container {
-        width: 95%;
-        max-width: 100%;
-        padding: var(--spacing-lg);
-        margin: var(--spacing-lg) auto;
-    }
-
-    .login-box {
-        padding: var(--spacing-lg);
-        border-radius: var(--radius-lg);
-    }
-
-    .login-header {
-        margin-bottom: var(--spacing-lg);
-    }
-
-    .login-header h1 {
-        font-size: var(--font-size-xl);
-    }
-
-    .login-header p {
-        font-size: 0.9rem;
-    }
-
-    .form-group {
-        margin-bottom: var(--spacing-md);
-    }
-
-    .form-group label {
-        font-size: 0.9rem;
-        margin-bottom: 6px;
-    }
-
-    .form-group input {
-        padding: 10px;
-        font-size: 16px;
-        border-radius: var(--radius-sm);
-    }
-
-    .login-btn {
-        width: 100%;
-        padding: 12px;
-        font-size: 1rem;
-    }
-
-    .forgot-password {
-        text-align: center;
-        font-size: 0.85rem;
-        margin-top: var(--spacing-md);
-    }
-
-    .forgot-password a {
-        font-size: 0.85rem;
-    }
-
-    .remember-me {
-        font-size: 0.85rem;
-        margin-bottom: var(--spacing-md);
-    }
-
-    .remember-me input {
-        width: 18px;
-        height: 18px;
-    }
-
-    .flash-message {
-        padding: 10px;
-        font-size: 0.8rem;
-        margin-bottom: 15px;
-        border-radius: var(--radius-sm);
-    }
-}

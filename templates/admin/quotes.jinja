@@ -76,29 +76,33 @@
                     <div class="config-item add-new-item">
                         <form method="POST" action="/api/quotes/add" class="quote-form">
                             <input type="hidden" name="csrf_token" value="{{ generate_token() }}">
+                            <div>
+                                <h4 class="quote-form-heading">Add a quote</h4>
+                                <p class="quote-form-intro">The quote text is required. Attribution and context are optional.</p>
+                            </div>
                             <div class="quote-form-grid">
                                 <div class="form-group full-width">
-                                    <i class="fas fa-quote-left form-icon"></i>
-                                    <textarea name="quote_text" placeholder="Quote text (required)" rows="2" required></textarea>
+                                    <label for="quote-text">Quote text <span aria-hidden="true">*</span></label>
+                                    <textarea id="quote-text" name="quote_text" placeholder="Write or paste a quote" rows="3" required></textarea>
                                 </div>
                                 <div class="form-group">
-                                    <i class="fas fa-user form-icon"></i>
-                                    <input type="text" name="quote_author" placeholder="Author (optional)">
+                                    <label for="quote-author">Author</label>
+                                    <input type="text" id="quote-author" name="quote_author" placeholder="Name or source">
                                 </div>
                                 <div class="form-group">
-                                    <i class="fas fa-calendar form-icon"></i>
-                                    <input type="number" name="quote_year" placeholder="Year (optional)" min="0" max="9999">
+                                    <label for="quote-year">Year</label>
+                                    <input type="number" id="quote-year" name="quote_year" placeholder="YYYY" min="0" max="9999">
                                 </div>
                                 <div class="form-group full-width">
-                                    <i class="fas fa-sticky-note form-icon"></i>
-                                    <textarea name="quote_note" placeholder="Note (optional)" rows="2"></textarea>
+                                    <label for="quote-note">Note</label>
+                                    <textarea id="quote-note" name="quote_note" placeholder="Optional context or attribution" rows="2"></textarea>
                                 </div>
                                 <div class="form-group full-width">
-                                    <i class="fas fa-language form-icon"></i>
-                                    <textarea name="quote_original" placeholder="Original language version (optional)" rows="2"></textarea>
+                                    <label for="quote-original">Original language version</label>
+                                    <textarea id="quote-original" name="quote_original" placeholder="Optional original wording" rows="2"></textarea>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary">Add Quote</button>
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-plus" aria-hidden="true"></i> Add Quote</button>
                         </form>
                     </div>
                 </div>

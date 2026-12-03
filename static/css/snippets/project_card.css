@@ -15,7 +15,7 @@
 .project-item-card:hover, .project-item-card:focus-within {
     position: relative;
     z-index: 10;
-    background: rgba(37, 161, 167, 0.02);
+    background: color-mix(in srgb, var(--main-color-500) 2%, transparent);
     transform: translateY(-8px);
     box-shadow: 0 20px 40px rgba(9, 37, 42, 0.1);
 }
@@ -47,10 +47,10 @@
     align-items: center;
     gap: 8px;
     padding: 2px 10px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: color-mix(in srgb, var(--background-1) 88%, transparent);
+    border: 1px solid color-mix(in srgb, var(--font-color) 30%, transparent);
     border-radius: 20px;
-    color: var(-secondary-font-color);
+    color: var(--font-color);
     font-size: 0.7rem;
     font-weight: 600;
     backdrop-filter: blur(8px);
@@ -165,7 +165,7 @@
 
 .project-item-card:hover .tech-tag, .project-item-card:focus-within .tech-tag {
     background: var(--main-color-600);
-    color: var(-secondary-font-color);
+    color: var(--secondary-font-color);
 }
 
 /* ===== DESCRIPTION ===== */
@@ -186,8 +186,8 @@
     align-items: center;
     gap: 8px;
     padding: 2px 10px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: color-mix(in srgb, var(--background-1) 88%, transparent);
+    border: 1px solid color-mix(in srgb, var(--font-color) 30%, transparent);
     border-radius: 20px;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -198,8 +198,8 @@
     top: 0;
     right: 0;
     padding: 2px 10px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: color-mix(in srgb, var(--background-1) 88%, transparent);
+    border: 1px solid color-mix(in srgb, var(--font-color) 30%, transparent);
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 600;
@@ -216,16 +216,71 @@
 }
 
 
-.maturity-concept { background-color: #3b82f6; }
-.maturity-prototype { background-color: #eab308; } 
-.maturity-mvp { background-color: #f97316; }
-.maturity-stable { background-color: #10b981; }
-.maturity-legacy { background-color: #94a3b8; } 
+.maturity-concept {
+    background-color: var(--main-color-500);
+}
 
-.activity-active { color: #10b981; } .activity-active .activity-dot { background: #10b981; box-shadow: 0 0 8px #10b981; }
-.activity-maintained { color: #3b82f6; } .activity-maintained .activity-dot { background: #3b82f6; }
-.activity-on-hold { color: #eab308; } .activity-on-hold .activity-dot { background: #eab308; }
-.activity-stalled { color: #f97316; } .activity-stalled .activity-dot { background: #f97316; }
-.activity-archived { color: #94a3b8; } .activity-archived .activity-dot { background: #94a3b8; }
-.activity-unknown { color: #a855f7; } .activity-unknown .activity-dot { background: #a855f7; }
+.maturity-prototype {
+    background-color: var(--warning-color);
+}
+
+.maturity-mvp {
+    background-color: var(--main-color-600);
+}
+
+.maturity-stable {
+    background-color: var(--main-color-700);
+}
+
+.maturity-legacy {
+    background-color: var(--third-font-color);
+}
+
+.activity-active {
+    color: var(--main-color-500);
+}
+.activity-active .activity-dot {
+    background: var(--main-color-500);
+    box-shadow: 0 0 8px var(--main-color-500);
+}
+
+.activity-maintained {
+    color: var(--main-color-700);
+}
+
+.activity-maintained .activity-dot {
+    background: var(--main-color-700);
+}
+
+.activity-on-hold {
+    color: var(--warning-color);
+}
+
+.activity-on-hold .activity-dot {
+    background: var(--warning-color);
+}
+
+.activity-stalled {
+    color: var(--main-color-600);
+}
+
+.activity-stalled .activity-dot {
+    background: var(--main-color-600);
+}
+
+.activity-archived {
+    color: var(--third-font-color);
+}
+
+.activity-archived .activity-dot {
+    background: var(--third-font-color);
+}
+
+.activity-unknown {
+    color: var(--main-color-800);
+}
+
+.activity-unknown .activity-dot {
+    background: var(--main-color-800);
+}
 

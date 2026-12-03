@@ -113,8 +113,8 @@
     transition: opacity 0.3s;
 }
 
-.fa-sun { left: 7px; color: #f39c12; }
-.fa-moon { right: 7px; color: #f1c40f; opacity: 0.2; }
+.fa-sun { left: 7px; color: var(--main-color-500); }
+.fa-moon { right: 7px; color: var(--main-color-500); opacity: 0.2; }
 
 [data-theme="dark"] .fa-sun { opacity: 0.2; }
 [data-theme="dark"] .fa-moon { opacity: 1; }
@@ -227,6 +227,7 @@
 .mobile-socials {
     font-size: 1.5rem;
     display: flex;
+    flex-wrap: wrap;
     gap: 2rem;
     justify-content: center;
     margin-top: 1rem;
@@ -235,6 +236,10 @@
 
 /* --- Responsive Breakpoint (992px) --- */
 @media (max-width: 992px) {
+    .navbar-container {
+        gap: var(--spacing-md);
+    }
+
     .nav-links, 
     .nav-right .theme-switch, 
     .nav-auth {

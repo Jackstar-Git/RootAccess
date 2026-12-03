@@ -40,7 +40,7 @@
     padding: 4px 12px;
     border-radius: var(--radius-sm);
     background: var(--main-color-600);
-    box-shadow: 0 4px 12px rgba(37, 161, 167, 0.15);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--main-color-500) 15%, transparent);
     color: var(--secondary-font-color);
     font-size: 0.75rem;
     font-weight: 800;
@@ -94,6 +94,10 @@
     background: var(--background-2);
     object-fit: cover;
     transition: transform 0.2s;
+}
+
+.article-author-bar .avatar-img {
+    clip-path: circle(50% at 50% 50%);
 }
 
 .avatar-img:last-child {

@@ -16,12 +16,15 @@
 
 .filter-controls {
     display: flex;
+    flex: 1 1 20rem;
+    flex-wrap: wrap;
     gap: 12px;
-    flex-grow: 1;
+    min-width: 0;
 }
 
 .filter-bar select {
-    flex-grow: 1;
+    flex: 1 1 8rem;
+    min-width: 0;
     padding: 10px;
     font-size: 14px;
     color: var(--font-color);
@@ -83,7 +86,7 @@
 
 .log-line {
     padding: 2px 0;
-    word-wrap: break-word;
+    overflow-wrap: anywhere;
     border-bottom: 1px solid rgba(255,255,255,0.05);
 }
 .log-line:last-child { border-bottom: none; }
@@ -98,14 +101,17 @@
 /* Console Input Area */
 .console-bar {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     padding: 12px;
     background-color: var(--background-3); 
     border-top: 1px solid var(--background-2);
+    min-width: 0;
 }
 
 .console-bar input[type="text"],
 .console-bar input[type="password"] {
+    min-width: 0;
     padding: 10px;
     font-family: 'Consolas', 'Courier New', Courier, monospace;
     font-size: 14px;
@@ -118,16 +124,17 @@
 }
 
 .console-bar input[type="text"] {
-    flex-grow: 1;
+    flex: 1 1 14rem;
 }
 
 .console-bar input[type="password"] {
-    width: 150px;
+    flex: 1 1 9rem;
+    max-width: 100%;
 }
 
 .console-bar input:focus-within {
     border-color: var(--main-color-400);
-
+}
 
 .btn-console {
     background-color: var(--main-color-500);
@@ -145,68 +152,3 @@
     background-color: var(--main-color-600);
 }
 
-/* ===== MOBILE RESPONSIVE ===== */
-@media (max-width: 768px) {
-    .logs-header {
-        flex-direction: column;
-        gap: 10px;
-        align-items: flex-start;
-        width: 100%;
-    }
-
-    .logs-header h2 {
-        width: 100%;
-    }
-
-    .logs-controls {
-        width: 100%;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .logs-filters {
-        flex-direction: column;
-        gap: 10px;
-        width: 100%;
-    }
-
-    .logs-filters select {
-        width: 100%;
-        padding: 8px;
-        font-size: 0.9rem;
-    }
-
-    .logs-actions {
-        flex-direction: column;
-        gap: 8px;
-        width: 100%;
-    }
-
-    .logs-actions button {
-        width: 100%;
-        padding: 10px;
-        font-size: 0.9rem;
-    }
-
-    .logs-table {
-        display: block;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .logs-table table {
-        font-size: 0.8rem;
-    }
-
-    .logs-table th,
-    .logs-table td {
-        padding: 8px;
-        word-break: break-word;
-    }
-
-    .logs-table thead {
-        position: sticky;
-        top: 0;
-        z-index: 5;
-    }
-}}

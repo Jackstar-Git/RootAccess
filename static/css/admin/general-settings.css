@@ -6,6 +6,7 @@
 
 .filter-bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 15px;
     background: var(--main-bg);
@@ -23,15 +24,18 @@
 
 .filter-controls { 
     flex-grow: 1; 
+    flex-basis: 16rem;
+    min-width: 0;
 }
 
 .settings-card {
     background: var(--main-bg);
-    padding: 30px;
+    padding: clamp(16px, 2vw, 30px);
     border-radius: 12px;
     border: 1px solid var(--background-2);
     box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     margin-bottom: 25px;
+    min-width: 0;
 }
 
 .section-title {
@@ -45,8 +49,9 @@
 
 .settings-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     gap: 20px;
+    min-width: 0;
 }
 
 .form-group {
@@ -84,6 +89,8 @@ textarea {
     font-size: 0.95rem;
     color: var(--font-color);
     background-color: var(--main-bg);
+    width: 100%;
+    min-width: 0;
 }
 
 textarea {
@@ -196,41 +203,3 @@ textarea {
     grid-column: 1 / -1;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-    .filter-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-
-    .filter-controls {
-        width: 100%;
-    }
-
-    .settings-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .file-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .file-actions {
-        width: 100%;
-    }
-
-    .btn-small {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .editor-actions {
-        flex-direction: column;
-    }
-
-    .editor-actions button {
-        width: 100%;
-    }
-}
