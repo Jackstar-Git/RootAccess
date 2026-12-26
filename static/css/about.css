@@ -18,7 +18,7 @@
 
 /* --- Glass Elements --- */
 .glass-element {
-    background: oklch(from var(--background-1) calc(l * 1.05) c h);
+    background: oklch(from var(--background-1) calc(l * 1.05) c 260);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid var(--background-1);
